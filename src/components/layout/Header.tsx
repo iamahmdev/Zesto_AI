@@ -46,20 +46,20 @@ export function Header() {
     // Navigate to the page
     navigate(item.to);
     
-    // Smooth scroll to top
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      
-      // If there's a hash, scroll to that section after scrolling to top
-      if (item.hash) {
-        setTimeout(() => {
-          const el = document.getElementById(item.hash);
-          if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }, 600);
-      }
-    }, 100);
+    // If there's a hash, scroll directly to that section
+    if (item.hash) {
+      setTimeout(() => {
+        const el = document.getElementById(item.hash);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
+    } else {
+      // Only scroll to top if there's no hash
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 100);
+    }
   };
 
   const handleLogoClick = () => {
