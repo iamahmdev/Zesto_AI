@@ -42,6 +42,8 @@ export function Header() {
   const goTo = (item: DropItem) => {
     setOpen(null);
     setMobile(false);
+    // Scroll to top first
+    window.scrollTo({ top: 0, behavior: "instant" });
     navigate(item.to + (item.hash ? `#${item.hash}` : ""));
     setTimeout(() => {
       if (item.hash) {
@@ -49,6 +51,16 @@ export function Header() {
         el?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }, 100);
+  };
+
+  const handleLogoClick = () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const handleAboutClick = () => {
+    setOpen(null);
+    setMobile(false);
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   const NavBtn = ({ name, items, image }: { name: string; items: DropItem[]; image?: string }) => (
@@ -114,17 +126,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-black backdrop-blur border-b border-white/10 shadow-lg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-        <Link to="/" className="flex items-center gap-2">
+      <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 flex items-center justify-between h-16 lg:h-18">
+        <Link to="/" onClick={handleLogoClick} className="flex items-center gap-2">
           <img 
             src="/ZestoAi.png" 
             alt="Zesto AI Logo" 
-            className="h-14 w-auto sm:h-16"
+            className="h-14 w-auto sm:h-16 lg:h-14"
             style={{ transform: 'scale(1.75)' }}
           />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
           <NavBtn name="Solutions" items={solutions} />
           <NavBtn
             name="Product"
@@ -135,7 +147,8 @@ export function Header() {
           <NavBtn name="Industries" items={industries} />
           <Link
             to="/about"
-            className="px-3 py-2 text-sm font-medium text-white hover:text-white/80"
+            onClick={handleAboutClick}
+            className="px-3 py-2 text-sm font-medium text-white hover:text-white/80 transition-colors"
           >
             About Us
           </Link>
@@ -144,7 +157,8 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             to="/get-in-touch"
-            className="hidden sm:inline-flex items-center justify-center rounded-md bg-brand text-brand-foreground px-4 py-2 text-sm font-semibold hover:opacity-90"
+            onClick={handleAboutClick}
+            className="hidden sm:inline-flex items-center justify-center rounded-md bg-brand text-brand-foreground px-4 py-2 text-sm font-semibold hover:opacity-90 transition-opacity"
           >
             Get in Touch
           </Link>
@@ -189,14 +203,14 @@ export function Header() {
               ))}
               <Link
                 to="/about"
-                onClick={() => setMobile(false)}
+                onClick={handleAboutClick}
                 className="block py-2 font-semibold text-white"
               >
                 About Us
               </Link>
               <Link
                 to="/get-in-touch"
-                onClick={() => setMobile(false)}
+                onClick={handleAboutClick}
                 className="block w-full text-center rounded-md bg-brand text-brand-foreground px-4 py-2 font-semibold hover:opacity-90"
               >
                 Get in Touch
