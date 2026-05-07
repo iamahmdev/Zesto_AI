@@ -3,16 +3,16 @@ import { Instagram, Facebook, Twitter, MapPin, Mail } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-black text-white">
+    <footer className="bg-slate-900 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <div className="h-8 w-8 rounded-lg bg-brand flex items-center justify-center text-brand-foreground font-bold">
-              Z
-            </div>
-            <span className="text-lg font-bold">
-              Zesto<span className="text-brand">AI</span>
-            </span>
+            <img 
+              src="/ZestoAi.png" 
+              alt="Zesto AI Logo" 
+              className="h-12 w-auto"
+              style={{ transform: 'scale(1.75)' }}
+            />
           </div>
           <p className="text-sm text-white/70">
             Zesto AI – AI-Powered Restaurant Order Management Software in Canada

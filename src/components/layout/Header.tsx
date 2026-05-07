@@ -57,7 +57,7 @@ export function Header() {
       onMouseEnter={() => setOpen(name)}
       onMouseLeave={() => setOpen(null)}
     >
-      <button className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-foreground hover:text-brand transition-colors">
+      <button className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-white hover:text-white/80 transition-colors">
         {name} <ChevronDown className="h-4 w-4" />
       </button>
       <AnimatePresence>
@@ -113,15 +113,15 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-border shadow-sm">
+    <header className="sticky top-0 z-50 bg-black backdrop-blur border-b border-white/10 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-lg bg-brand flex items-center justify-center text-brand-foreground font-bold">
-            Z
-          </div>
-          <span className="text-lg font-bold tracking-tight">
-            Zesto<span className="text-brand">AI</span>
-          </span>
+          <img 
+            src="/ZestoAi.png" 
+            alt="Zesto AI Logo" 
+            className="h-14 w-auto sm:h-16"
+            style={{ transform: 'scale(1.75)' }}
+          />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1">
@@ -135,7 +135,7 @@ export function Header() {
           <NavBtn name="Industries" items={industries} />
           <Link
             to="/about"
-            className="px-3 py-2 text-sm font-medium text-foreground hover:text-brand"
+            className="px-3 py-2 text-sm font-medium text-white hover:text-white/80"
           >
             About Us
           </Link>
@@ -148,7 +148,7 @@ export function Header() {
           >
             Get in Touch
           </Link>
-          <button className="lg:hidden p-2" onClick={() => setMobile(!mobile)}>
+          <button className="lg:hidden p-2 text-white" onClick={() => setMobile(!mobile)}>
             {mobile ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
@@ -160,7 +160,7 @@ export function Header() {
             initial={{ height: 0 }}
             animate={{ height: "auto" }}
             exit={{ height: 0 }}
-            className="lg:hidden overflow-hidden border-t border-border bg-white"
+            className="lg:hidden overflow-hidden border-t border-white/10 bg-black"
           >
             <div className="px-4 py-4 space-y-4">
               {[
@@ -170,7 +170,7 @@ export function Header() {
                 { name: "Industries", items: industries },
               ].map((g) => (
                 <details key={g.name} className="group">
-                  <summary className="flex justify-between items-center font-semibold cursor-pointer py-2">
+                  <summary className="flex justify-between items-center font-semibold cursor-pointer py-2 text-white">
                     {g.name} <ChevronDown className="h-4 w-4" />
                   </summary>
                   <ul className="pl-4 pb-2 space-y-1">
@@ -178,7 +178,7 @@ export function Header() {
                       <li key={it.label}>
                         <button
                           onClick={() => goTo(it)}
-                          className="w-full text-left py-1.5 text-sm text-muted-foreground hover:text-brand"
+                          className="w-full text-left py-1.5 text-sm text-white/80 hover:text-white"
                         >
                           {it.label}
                         </button>
@@ -190,14 +190,14 @@ export function Header() {
               <Link
                 to="/about"
                 onClick={() => setMobile(false)}
-                className="block py-2 font-semibold"
+                className="block py-2 font-semibold text-white"
               >
                 About Us
               </Link>
               <Link
                 to="/get-in-touch"
                 onClick={() => setMobile(false)}
-                className="block w-full text-center rounded-md bg-brand text-brand-foreground px-4 py-2 font-semibold"
+                className="block w-full text-center rounded-md bg-brand text-brand-foreground px-4 py-2 font-semibold hover:opacity-90"
               >
                 Get in Touch
               </Link>
