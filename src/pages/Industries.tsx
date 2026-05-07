@@ -1,17 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { FinalCTA, HeroBanner, SplitSection, StickyTabs } from "../components/site/common";
-
-export const Route = createFileRoute("/industries")({
-  head: () => ({
-    meta: [
-      { title: "Industries – Zesto AI" },
-      { name: "description", content: "AI solutions for QSR, full-service restaurants, ghost kitchens, catering, and multi-location chains." },
-      { property: "og:title", content: "Industries – Zesto AI" },
-      { property: "og:description", content: "AI workflow automation for every restaurant type." },
-    ],
-  }),
-  component: IndustriesPage,
-});
 
 const tabs = [
   { label: "Quick Service", hash: "quick-service" },
@@ -21,7 +8,7 @@ const tabs = [
   { label: "Multi-Location", hash: "multi-location" },
 ];
 
-function IndustriesPage() {
+export default function IndustriesPage() {
   return (
     <div>
       <HeroBanner

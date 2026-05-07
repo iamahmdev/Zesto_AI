@@ -1,17 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { FinalCTA, HeroBanner, SplitSection, StickyTabs } from "../components/site/common";
-
-export const Route = createFileRoute("/product")({
-  head: () => ({
-    meta: [
-      { title: "Product – Zesto AI" },
-      { name: "description", content: "Explore Zesto AI's intelligent restaurant order management product features." },
-      { property: "og:title", content: "Zesto AI Product" },
-      { property: "og:description", content: "Unified order inbox, AI detection, workflow routing, alerts and analytics." },
-    ],
-  }),
-  component: ProductPage,
-});
 
 const tabs = [
   { label: "Order Inbox", hash: "order-inbox" },
@@ -21,7 +8,7 @@ const tabs = [
   { label: "Analytics Dashboard", hash: "analytics-dashboard" },
 ];
 
-function ProductPage() {
+export default function ProductPage() {
   return (
     <div>
       <HeroBanner

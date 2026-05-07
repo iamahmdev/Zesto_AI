@@ -1,19 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { CTAButton, FinalCTA, HeroBanner, Reveal, fadeLeft, fadeRight, fadeUp, stagger } from "../components/site/common";
 import { motion } from "framer-motion";
-
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us – Zesto AI" },
-      { name: "description", content: "Ontario-based AI restaurant software company helping restaurants improve order accuracy and workflow efficiency." },
-      { property: "og:title", content: "About Zesto AI" },
-      { property: "og:description", content: "AI restaurant workflow software in Canada." },
-    ],
-  }),
-  component: AboutPage,
-});
 
 const capabilities = [
   "Centralized order management across multiple channels",
@@ -31,7 +18,7 @@ const why = [
   "Scalable for single locations and multi-location businesses",
 ];
 
-function AboutPage() {
+export default function AboutPage() {
   return (
     <div>
       <HeroBanner

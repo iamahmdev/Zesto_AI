@@ -1,21 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Mail, Check, ChevronDown } from "lucide-react";
 import { z } from "zod";
 import { CTAButton, FinalCTA, HeroBanner, Reveal, fadeLeft, fadeRight, fadeUp, stagger } from "../components/site/common";
-
-export const Route = createFileRoute("/get-in-touch")({
-  head: () => ({
-    meta: [
-      { title: "Get in Touch – Zesto AI" },
-      { name: "description", content: "Request a demo or consultation. Our team will help you improve restaurant order management with AI." },
-      { property: "og:title", content: "Contact Zesto AI" },
-      { property: "og:description", content: "Speak with our team about AI-powered restaurant operations." },
-    ],
-  }),
-  component: ContactPage,
-});
 
 const schema = z.object({
   name: z.string().trim().min(1, "Name required").max(100),
@@ -30,7 +17,7 @@ const schema = z.object({
 
 const channelOpts = ["POS", "Delivery Apps", "Website", "Phone", "QR"];
 
-function ContactPage() {
+export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [channels, setChannels] = useState<string[]>([]);

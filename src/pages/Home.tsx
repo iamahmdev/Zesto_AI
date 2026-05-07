@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -24,26 +23,7 @@ import {
   fadeUp,
   stagger,
 } from "../components/site/common";
-import { Link } from "@tanstack/react-router";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Zesto AI – AI Restaurant Order Management Software in Canada" },
-      {
-        name: "description",
-        content:
-          "Zesto AI consolidates POS, delivery apps, phone, QR and online orders into one intelligent system to eliminate missed orders.",
-      },
-      { property: "og:title", content: "Zesto AI – AI Restaurant Order Management" },
-      {
-        property: "og:description",
-        content: "Stop losing orders. AI-powered workflow control for restaurants.",
-      },
-    ],
-  }),
-  component: HomePage,
-});
+import { Link } from "react-router-dom";
 
 const slides = [
   {
@@ -159,7 +139,7 @@ const benefits = [
   "Improve customer satisfaction and repeat business",
 ];
 
-function HomePage() {
+export default function HomePage() {
   return (
     <div>
       <HeroSlideshow />
@@ -270,8 +250,7 @@ function HomePage() {
             {indCards.map((c) => (
               <motion.div key={c.title} variants={fadeLeft}>
                 <Link
-                  to="/industries"
-                  hash={c.hash}
+                  to={`/industries#${c.hash}`}
                   className="block h-full rounded-2xl p-6 border border-border hover:border-brand hover:shadow-lg transition"
                 >
                   <c.icon className="h-8 w-8 text-brand" />

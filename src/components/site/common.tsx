@@ -1,6 +1,6 @@
 import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -45,12 +45,10 @@ export function CTAButton({
   to,
   children,
   variant = "primary",
-  hash,
 }: {
   to: string;
   children: ReactNode;
   variant?: "primary" | "white";
-  hash?: string;
 }) {
   const cls =
     variant === "primary"
@@ -59,7 +57,6 @@ export function CTAButton({
   return (
     <Link
       to={to}
-      hash={hash}
       className={`inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold shadow-sm transition ${cls}`}
     >
       {children}

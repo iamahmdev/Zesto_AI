@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 
@@ -42,7 +42,7 @@ export function Header() {
   const goTo = (item: DropItem) => {
     setOpen(null);
     setMobile(false);
-    navigate({ to: item.to, hash: item.hash });
+    navigate(item.to + (item.hash ? `#${item.hash}` : ""));
     setTimeout(() => {
       if (item.hash) {
         const el = document.getElementById(item.hash);
