@@ -42,15 +42,22 @@ export function Header() {
   const goTo = (item: DropItem) => {
     setOpen(null);
     setMobile(false);
-    // Scroll to top first
+    
+    // Navigate to the page
+    navigate(item.to);
+    
+    // Scroll to top immediately
     window.scrollTo({ top: 0, behavior: "instant" });
-    navigate(item.to + (item.hash ? `#${item.hash}` : ""));
-    setTimeout(() => {
-      if (item.hash) {
+    
+    // If there's a hash, scroll to that section after a delay
+    if (item.hash) {
+      setTimeout(() => {
         const el = document.getElementById(item.hash);
-        el?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }, 100);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 150);
+    }
   };
 
   const handleLogoClick = () => {
@@ -111,7 +118,10 @@ export function Header() {
                 )}
                 <Link
                   to="/get-in-touch"
-                  onClick={() => setOpen(null)}
+                  onClick={() => {
+                    setOpen(null);
+                    window.scrollTo({ top: 0, behavior: "instant" });
+                  }}
                   className="mt-4 inline-flex items-center justify-center rounded-md bg-brand text-brand-foreground px-4 py-2 text-sm font-semibold hover:opacity-90"
                 >
                   Get in Touch
