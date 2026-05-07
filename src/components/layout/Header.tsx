@@ -46,28 +46,32 @@ export function Header() {
     // Navigate to the page
     navigate(item.to);
     
-    // Scroll to top immediately
-    window.scrollTo({ top: 0, behavior: "instant" });
-    
-    // If there's a hash, scroll to that section after a delay
-    if (item.hash) {
-      setTimeout(() => {
-        const el = document.getElementById(item.hash);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 150);
-    }
+    // Smooth scroll to top
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      
+      // If there's a hash, scroll to that section after scrolling to top
+      if (item.hash) {
+        setTimeout(() => {
+          const el = document.getElementById(item.hash);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 600);
+      }
+    }, 100);
   };
 
   const handleLogoClick = () => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleAboutClick = () => {
     setOpen(null);
     setMobile(false);
-    window.scrollTo({ top: 0, behavior: "instant" });
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 100);
   };
 
   const NavBtn = ({ name, items, image }: { name: string; items: DropItem[]; image?: string }) => (
@@ -120,7 +124,9 @@ export function Header() {
                   to="/get-in-touch"
                   onClick={() => {
                     setOpen(null);
-                    window.scrollTo({ top: 0, behavior: "instant" });
+                    setTimeout(() => {
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }, 100);
                   }}
                   className="mt-4 inline-flex items-center justify-center rounded-md bg-brand text-brand-foreground px-4 py-2 text-sm font-semibold hover:opacity-90"
                 >

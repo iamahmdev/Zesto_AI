@@ -3,7 +3,9 @@ import { Instagram, Facebook, Twitter, MapPin, Mail } from "lucide-react";
 
 export function Footer() {
   const handleLinkClick = () => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 100);
   };
 
   return (
