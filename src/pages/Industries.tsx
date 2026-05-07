@@ -24,7 +24,7 @@ export default function IndustriesPage() {
         title="Solutions for Quick Service Restaurants (QSR)"
         paragraphs={[
           "Quick service restaurants operate in high-volume environments where speed, accuracy, and efficiency are critical. Managing orders from POS systems, delivery platforms, and online channels simultaneously can lead to missed orders, delays, and operational confusion.",
-          "Zesto AI helps QSRs centralize all incoming orders into one platform, automate workflow routing, and detect potential issues in real time. This ensures faster order processing, reduced errors, and improved customer satisfaction.",
+          "Zesto AI helps QSRs centralize all incoming orders into one platform, automate workflow routing, and detect potential issues in real time. This ensures faster order processing, reduced errors, and improved customer satisfaction. The system is designed to handle peak-hour demand while maintaining consistent performance.",
         ]}
       />
       <SplitSection
@@ -43,7 +43,7 @@ export default function IndustriesPage() {
         title="Solutions for Ghost Kitchens"
         paragraphs={[
           "Ghost kitchens rely entirely on delivery and online orders, often managing multiple brands from a single location. This creates a high level of complexity in order management and workflow execution.",
-          "Zesto AI enables ghost kitchens to centralize orders from all delivery platforms, automate task routing, and monitor performance in real time.",
+          "Zesto AI enables ghost kitchens to centralize orders from all delivery platforms, automate task routing, and monitor performance in real time. The platform helps optimize efficiency, reduce missed orders, and maintain consistency across multiple virtual brands.",
         ]}
       />
       <SplitSection
@@ -53,7 +53,7 @@ export default function IndustriesPage() {
         title="Solutions for Catering & Food Service Businesses"
         paragraphs={[
           "Catering and food service businesses handle large, scheduled, and customized orders that require precise coordination and planning. Managing these orders alongside regular operations can be challenging without the right system.",
-          "Zesto AI provides tools to manage complex orders, track timelines, and ensure accurate execution.",
+          "Zesto AI provides tools to manage complex orders, track timelines, and ensure accurate execution. The platform supports better organization, reduces manual errors, and improves operational efficiency for catering workflows.",
         ]}
       />
       <SplitSection
@@ -62,7 +62,7 @@ export default function IndustriesPage() {
         title="Solutions for Multi-Location Restaurant Chains"
         paragraphs={[
           "Multi-location restaurant chains require standardized workflows, centralized visibility, and consistent performance across all locations. Managing multiple systems across different branches can lead to inefficiencies and lack of operational control.",
-          "Zesto AI provides centralized reporting, unified order management, and real-time insights across locations.",
+          "Zesto AI provides centralized reporting, unified order management, and real-time insights across locations. This enables business owners and managers to monitor performance, identify issues, and maintain consistency across all units.",
         ]}
       />
 

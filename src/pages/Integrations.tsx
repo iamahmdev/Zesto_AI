@@ -24,7 +24,7 @@ export default function IntegrationsPage() {
         title="POS System Integrations"
         paragraphs={[
           "Zesto AI integrates with restaurant POS systems to capture and manage in-store orders alongside external channels. By connecting directly with POS platforms, the system ensures accurate order synchronization and eliminates manual data entry errors.",
-          "This integration allows restaurant staff to manage all orders from a single dashboard while maintaining existing POS workflows. Zesto AI enhances visibility without disrupting current operations.",
+          "This integration allows restaurant staff to manage all orders from a single dashboard while maintaining existing POS workflows. Zesto AI enhances visibility without disrupting current operations, making it easier for restaurants to adopt advanced technology without replacing their core systems.",
         ]}
       />
       <SplitSection
@@ -53,7 +53,7 @@ export default function IntegrationsPage() {
         title="QR Ordering Integrations"
         paragraphs={[
           "Zesto AI supports QR-based ordering systems that allow customers to place orders directly from their mobile devices while dining in or ordering remotely. These orders are automatically captured and processed within the centralized platform.",
-          "QR ordering integration improves customer experience, reduces staff workload, and speeds up service during busy periods.",
+          "QR ordering integration improves customer experience, reduces staff workload, and speeds up service during busy periods. It also ensures that all orders are tracked consistently within the system.",
         ]}
       />
       <SplitSection
@@ -62,7 +62,7 @@ export default function IntegrationsPage() {
         title="Social Media & Messaging Integrations"
         paragraphs={[
           "Zesto AI integrates with social media platforms and messaging channels where customers place informal or direct orders. These orders are captured, structured, and routed into the main workflow system for processing.",
-          "This ensures that no customer request is missed, even when orders are received outside traditional channels.",
+          "This ensures that no customer request is missed, even when orders are received outside traditional channels. Restaurants can respond faster and maintain consistent service quality across all communication platforms.",
         ]}
       />
 

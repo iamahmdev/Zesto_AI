@@ -14,7 +14,7 @@ export default function ProductPage() {
       <HeroBanner
         image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&q=80"
         title="Zesto AI Product – Intelligent Restaurant Order Management Software"
-        subtitle="Explore the core features of Zesto AI designed to improve order accuracy, workflow automation, and operational visibility."
+        subtitle="Explore the core features of Zesto AI designed to improve order accuracy, workflow automation, and operational visibility for restaurants."
       />
       <StickyTabs tabs={tabs} />
 
