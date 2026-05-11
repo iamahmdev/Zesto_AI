@@ -74,15 +74,30 @@ export function Header() {
     }, 100);
   };
 
-  const NavBtn = ({ name, items, image }: { name: string; items: DropItem[]; image?: string }) => (
-    <div
-      className="relative"
-      onMouseEnter={() => setOpen(name)}
-      onMouseLeave={() => setOpen(null)}
-    >
-      <button className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-white hover:text-white/80 transition-colors">
-        {name} <ChevronDown className="h-4 w-4" />
-      </button>
+  const NavBtn = ({ name, items, image }: { name: string; items: DropItem[]; image?: string }) => {
+    const handleMainClick = () => {
+      setOpen(null);
+      setMobile(false);
+      // Navigate to the main page
+      navigate(`/${name.toLowerCase()}`);
+      // Scroll to top
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 100);
+    };
+
+    return (
+      <div
+        className="relative"
+        onMouseEnter={() => setOpen(name)}
+        onMouseLeave={() => setOpen(null)}
+      >
+        <button 
+          onClick={handleMainClick}
+          className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-white hover:text-white/80 transition-colors"
+        >
+          {name} <ChevronDown className="h-4 w-4" />
+        </button>
       <AnimatePresence>
         {open === name && (
           <motion.div
@@ -139,6 +154,7 @@ export function Header() {
       </AnimatePresence>
     </div>
   );
+};
 
   return (
     <header className="sticky top-0 z-50 bg-black backdrop-blur border-b border-white/10 shadow-lg">
